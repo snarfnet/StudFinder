@@ -26,3 +26,4 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.snarfnet.studfinder
         TARGETED_DEVICE_FAMILY: "1,2"
         DEVELOPMENT_TEAM: "83VGKGSQUH"
+        GENERATE_INFOPLIST_FILE: YES
