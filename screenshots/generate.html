@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>StudFinder Screenshots</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a1a; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; justify-content: center; font-family: -apple-system, 'Hiragino Sans', sans-serif; }
+
+  .phone {
+    width: 430px; height: 932px;
+    background: #f2f2f7;
+    border-radius: 48px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .status-bar {
+    height: 54px; padding: 14px 32px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15px; font-weight: 600;
+    background: #f2f2f7;
+  }
+  .status-bar .time { font-size: 16px; font-weight: 700; }
+
+  .screenshot-label {
+    position: absolute; top: 0; left: 0; right: 0;
+    background: linear-gradient(180deg, rgba(255,149,0,0.95) 0%, rgba(255,149,0,0) 100%);
+    padding: 60px 24px 80px;
+    color: #fff; text-align: center; z-index: 10;
+  }
+  .screenshot-label h2 { font-size: 26px; font-weight: 800; line-height: 1.3; }
+  .screenshot-label p { font-size: 15px; opacity: 0.9; margin-top: 6px; }
+
+  .home-indicator {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 134px; height: 5px; background: #000; border-radius: 3px;
+  }
+
+  /* SS1: Idle */
+  .idle-content {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 140px 24px 24px; text-align: center;
+  }
+  .idle-btn-circle {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: linear-gradient(135deg, #ff9500, #ffcc00);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(255,149,0,0.4);
+    margin-bottom: 24px;
+  }
+  .idle-btn-icon { font-size: 64px; }
+  .idle-btn-text { font-size: 14px; color: rgba(255,255,255,0.9); margin-top: 4px; }
+  .idle-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .idle-sub { font-size: 15px; color: #8e8e93; margin-bottom: 32px; }
+  .level-meter {
+    display: flex; gap: 3px; margin-bottom: 16px;
+  }
+  .level-bar {
+    width: 10px; height: 36px; border-radius: 3px; background: #e5e5ea;
+  }
+  .level-bar.active-green { background: #34c759; }
+  .level-bar.active-yellow { background: #ffcc00; }
+
+  /* SS2: Detected - Hollow */
+  .detect-content {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 120px 20px 20px; text-align: center;
+  }
+  .detect-circle {
+    width: 160px; height: 160px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin-bottom: 12px; position: relative;
+  }
+  .detect-circle.hollow { background: rgba(0,122,255,0.1); border: 4px solid #007aff; }
+  .detect-circle.stud { background: rgba(255,149,0,0.1); border: 4px solid #ff9500; }
+  .detect-icon { font-size: 48px; }
+  .detect-label { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+  .detect-conf { font-size: 15px; color: #8e8e93; margin-bottom: 16px; }
+
+  .params-card {
+    width: 100%; background: #fff; border-radius: 14px; padding: 16px; text-align: left;
+    margin-bottom: 12px;
+  }
+  .params-title { font-size: 13px; font-weight: 700; color: #8e8e93; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .param-row {
+    display: flex; justify-content: space-between; padding: 6px 0;
+    border-bottom: 0.5px solid #e5e5ea; font-size: 14px;
+  }
+  .param-row:last-child { border: none; }
+  .param-val { font-weight: 600; font-family: 'SF Mono', monospace; }
+
+  /* SS3: Detected - Stud */
+  .result-badge {
+    display: inline-block; padding: 6px 20px; border-radius: 20px;
+    font-size: 13px; font-weight: 700; margin-bottom: 16px;
+  }
+  .badge-stud { background: #ff9500; color: #fff; }
+  .badge-hollow { background: #007aff; color: #fff; }
+
+  .conf-ring {
+    width: 80px; height: 80px; border-radius: 50%; position: relative;
+    margin: 0 auto 8px;
+  }
+  .conf-ring-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 50%; border: 8px solid #e5e5ea;
+  }
+  .conf-ring-fill {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 50%; border: 8px solid transparent;
+  }
+  .conf-ring-fill.high {
+    border-top-color: #ff9500; border-right-color: #ff9500; border-bottom-color: #ff9500;
+    transform: rotate(-45deg);
+  }
+  .conf-val {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 20px; font-weight: 700;
+  }
+
+  /* SS4: Feature */
+  .feature-screen {
+    background: linear-gradient(180deg, #ff9500 0%, #e67700 100%);
+    height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: #fff;
+    text-align: center; padding: 40px;
+  }
+  .feature-icon { font-size: 80px; margin-bottom: 24px; }
+  .feature-title { font-size: 32px; font-weight: 900; margin-bottom: 12px; line-height: 1.3; }
+  .feature-sub { font-size: 18px; opacity: 0.85; line-height: 1.5; margin-bottom: 40px; }
+  .feature-stats { display: flex; gap: 32px; }
+  .feature-stat { text-align: center; }
+  .feature-num { font-size: 36px; font-weight: 800; }
+  .feature-desc { font-size: 13px; opacity: 0.7; margin-top: 4px; }
+
+  /* History list for SS3 */
+  .history-list {
+    width: 100%; text-align: left;
+  }
+  .history-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 0.5px solid #e5e5ea;
+  }
+  .history-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+  }
+  .history-dot.blue { background: #007aff; }
+  .history-dot.orange { background: #ff9500; }
+  .history-dot.gray { background: #8e8e93; }
+  .history-name { font-size: 15px; font-weight: 600; flex: 1; }
+  .history-meta { font-size: 13px; color: #8e8e93; text-align: right; }
+  .history-freq { font-family: 'SF Mono', monospace; font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- SS1: Idle - Ready to scan -->
+<div class="phone" id="ss1">
+  <div class="screenshot-label">
+    <h2>壁をノックして<br>間柱を検出</h2>
+    <p>音響分析で壁の内部がわかる</p>
+  </div>
+  <div class="status-bar"><span class="time">9:41</span></div>
+  <div class="idle-content">
+    <div class="level-meter">
+      <div class="level-bar active-green"></div>
+      <div class="level-bar active-green"></div>
+      <div class="level-bar active-green"></div>
+      <div class="level-bar active-green"></div>
+      <div class="level-bar active-green"></div>
+      <div class="level-bar active-green"></div>
+      <div class="level-bar active-green"></div>
+      <div class="level-bar active-yellow"></div>
+      <div class="level-bar active-yellow"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+      <div class="level-bar"></div>
+    </div>
+    <div class="idle-btn-circle">
+      <div class="idle-btn-icon">&#9995;</div>
+      <div class="idle-btn-text">スキャン</div>
+    </div>
+    <div class="idle-title">壁をノックしてください</div>
+    <div class="idle-sub">iPhoneのマイクを壁に近づけて<br>指の関節でコンコンと叩く</div>
+  </div>
+  <div class="home-indicator"></div>
+</div>
+
+<!-- SS2: Detected - Hollow -->
+<div class="phone" id="ss2">
+  <div class="screenshot-label">
+    <h2>FFTスペクトル解析で<br>リアルタイム判定</h2>
+    <p>4つの音響パラメータを即時計算</p>
+  </div>
+  <div class="status-bar"><span class="time">9:41</span></div>
+  <div class="detect-content">
+    <div class="detect-circle hollow">
+      <div class="detect-icon">📦</div>
+    </div>
+    <div class="detect-label" style="color:#007aff;">空洞</div>
+    <div class="detect-conf">確信度: 82%</div>
+    <span class="result-badge badge-hollow">HOLLOW</span>
+
+    <div class="params-card">
+      <div class="params-title">音響パラメータ</div>
+      <div class="param-row"><span>ピーク周波数</span><span class="param-val">1,247 Hz</span></div>
+      <div class="param-row"><span>減衰率</span><span class="param-val">78.3 dB/s</span></div>
+      <div class="param-row"><span>スペクトル重心</span><span class="param-val">1,892 Hz</span></div>
+      <div class="param-row"><span>音圧</span><span class="param-val">-18.4 dB</span></div>
+    </div>
+  </div>
+  <div class="home-indicator"></div>
+</div>
+
+<!-- SS3: Detected - Stud with history -->
+<div class="phone" id="ss3">
+  <div class="screenshot-label">
+    <h2>間柱の位置を<br>ピンポイント特定</h2>
+    <p>複数箇所の比較で精度アップ</p>
+  </div>
+  <div class="status-bar"><span class="time">9:41</span></div>
+  <div class="detect-content">
+    <div class="detect-circle stud">
+      <div class="detect-icon">🪵</div>
+    </div>
+    <div class="detect-label" style="color:#ff9500;">間柱</div>
+    <div class="detect-conf">確信度: 76%</div>
+    <span class="result-badge badge-stud">STUD DETECTED</span>
+
+    <div class="params-card">
+      <div class="params-title">音響パラメータ</div>
+      <div class="param-row"><span>ピーク周波数</span><span class="param-val">623 Hz</span></div>
+      <div class="param-row"><span>減衰率</span><span class="param-val">42.1 dB/s</span></div>
+      <div class="param-row"><span>スペクトル重心</span><span class="param-val">987 Hz</span></div>
+      <div class="param-row"><span>音圧</span><span class="param-val">-22.7 dB</span></div>
+    </div>
+
+    <div class="params-card">
+      <div class="params-title">スキャン履歴</div>
+      <div class="history-list">
+        <div class="history-item">
+          <div class="history-dot orange"></div>
+          <span class="history-name">間柱</span>
+          <span class="history-freq">623 Hz</span>
+          <span class="history-meta">76%</span>
+        </div>
+        <div class="history-item">
+          <div class="history-dot blue"></div>
+          <span class="history-name">空洞</span>
+          <span class="history-freq">1,247 Hz</span>
+          <span class="history-meta">82%</span>
+        </div>
+        <div class="history-item">
+          <div class="history-dot blue"></div>
+          <span class="history-name">空洞</span>
+          <span class="history-freq">1,103 Hz</span>
+          <span class="history-meta">79%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="home-indicator"></div>
+</div>
+
+<!-- SS4: Feature overview -->
+<div class="phone" id="ss4">
+  <div class="feature-screen">
+    <div class="feature-icon">🔨</div>
+    <div class="feature-title">StudFinder<br>スタッドファインダー</div>
+    <div class="feature-sub">FFT音響解析による<br>壁の内部構造検出</div>
+    <div class="feature-stats">
+      <div class="feature-stat">
+        <div class="feature-num">4</div>
+        <div class="feature-desc">音響パラメータ</div>
+      </div>
+      <div class="feature-stat">
+        <div class="feature-num">3</div>
+        <div class="feature-desc">材質判定</div>
+      </div>
+      <div class="feature-stat">
+        <div class="feature-num">&#8734;</div>
+        <div class="feature-desc">回スキャン</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

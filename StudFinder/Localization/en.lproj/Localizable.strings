@@ -1,0 +1,56 @@
+/* Tabs */
+"tab_scan" = "Scan";
+"tab_history" = "History";
+"tab_guide" = "Guide";
+
+/* Scan */
+"app_title" = "StudFinder";
+"app_subtitle" = "Wall Stud Detector";
+"tap_to_start" = "Tap to start scanning";
+"listening" = "Knock on the wall";
+"knock_detected" = "Knock detected!";
+"stop_scan" = "Stop Scan";
+
+/* Materials */
+"hollow" = "Hollow";
+"stud" = "Stud";
+"solid" = "Concrete";
+"unknown" = "Unknown";
+
+/* Result */
+"confidence" = "Confidence";
+"peak_freq" = "Peak Frequency";
+"decay_rate" = "Decay Rate";
+"spectral_centroid" = "Spectral Centroid";
+"rms_level" = "Sound Level";
+"acoustic_params" = "Acoustic Parameters";
+
+/* History */
+"no_records" = "No records yet";
+"no_records_hint" = "Knock on a wall and results will appear here";
+"scan_history" = "Scan History";
+"clear_history" = "Clear History";
+
+/* Guide */
+"how_to_use" = "How to Use";
+"step1_title" = "Start Scanning";
+"step1_desc" = "Tap the center button to activate the microphone";
+"step2_title" = "Knock the Wall";
+"step2_desc" = "Hold your iPhone close to the wall and knock with your knuckle. Knock 2-3 times with consistent force";
+"step3_title" = "Check Results";
+"step3_desc" = "Analysis results appear in real-time. To locate studs, knock along the wall at 30cm intervals";
+
+"principle_title" = "Detection Principle";
+"principle_desc" = "Analyzes knock sounds using FFT spectral analysis, decay rate, and spectral centroid to estimate internal wall structure. Hollow areas produce high-frequency fast-decaying sounds, studs produce mid-frequency dull sounds, and concrete produces low-frequency slow-decaying sounds.";
+
+"tips_title" = "Tips for Accuracy";
+"tip1" = "Use in a quiet environment";
+"tip2" = "Knock with consistent force using your knuckle";
+"tip3" = "Hold the iPhone microphone close to the wall";
+"tip4" = "Compare multiple spots on the same wall";
+
+"disclaimer" = "This app is a reference tool. Before construction or wiring work, verify with a dedicated stud sensor or a professional.";
+
+/* Errors */
+"mic_error" = "Failed to initialize microphone";
+"mic_denied" = "Microphone access denied. Please allow access in Settings";

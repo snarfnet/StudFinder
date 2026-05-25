@@ -1,0 +1,2 @@
+/* Japanese is the default language via String(localized:defaultValue:) in Strings.swift */
+/* This file exists for completeness */
